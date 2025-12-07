@@ -1,0 +1,238 @@
+/* Fond général */
+body {
+  background: #333333;
+  color: #ffffff;
+  font-family: "Courier New", monospace;
+}
+
+/* Bloc principal */
+.wrapper {
+  width: 80%;
+  margin: auto;
+  background: #444444;
+  padding: 20px;
+}
+
+/* Titre */
+h1 {
+  margin-top: 0;
+}
+
+.add-section {
+  background: #222;
+  padding: 15px;
+}
+
+
+/* Ligne avec les 4 champs + bouton (sur une seule ligne) */
+.add {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* On enlève les marges par défaut entre les champs */
+.add input,
+.add select {
+  margin: 0;
+}
+
+/* Largeurs proches de la maquette */
+#inp_A {
+  width: 140px;
+}
+#inp_B {
+  width: 140px;
+}
+#sel_X {
+  width: 120px;
+}
+#inp_C {
+  width: 140px;
+}
+
+/* Espacement horizontal entre les champs (léger, comme sur la capture) */
+.add input:not(:last-child),
+.add select {
+  margin-right: 10px;
+}
+
+/* Bouton ENREGISTRER */
+.btn-add {
+  background: #0000ff;
+  color: #ffffff;
+  border: 0;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+/* Ligne "Recherche :" juste en dessous */
+.search-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#search {
+  background: #ffffcc; /* jaune pâle comme sur la capture */
+  border: 1px solid #ffffff;
+  padding: 3px 5px;
+}
+
+/* Zone de message sous la recherche */
+#zone_m {
+  margin-top: 5px;
+  color: yellow;
+  font-weight: bold;
+}
+
+/* Texte "Inventaire (0)" */
+h2 {
+  margin-top: 20px;
+}
+
+/* Tableau */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  border: 1px solid #ffffff;
+  padding: 5px;
+  text-align: center;
+}
+
+/* Colonne Num en orange */
+table tr td:first-child {
+  color: orange;
+}
+
+/* Bouton RAZ */
+.reset-table {
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+/* Bouton de suppression (X) dans le tableau */
+.btn-del {
+  background: red;
+  color: white;
+  border: 0;
+  padding: 5px;
+  cursor: pointer;
+}
+
+/* ===================== */
+/* Modal de confirmation */
+/* ===================== */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  color: black;
+  width: 350px;
+  max-width: 90%;
+  border-radius: 12px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Bouton X du modal */
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* Boutons Oui / Non */
+.actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.yes {
+  background: red;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.no {
+  background: grey;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Animation modal */
+@keyframes fadeIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ============== */
+/* Popup message  */
+/* ============== */
+
+.popup {
+  position: fixed;
+  top: 0;
+  right: 0;
+  display: none;
+  z-index: 9999;
+  justify-content: center;
+  width: 100%;
+  align-items: center;
+}
+
+.popup-content {
+  background: black;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  font-size: 16px;
+  animation: fadeIn 0.3s ease;
+  position: relative;
+}
+
+.popup-success {
+  background: #1abc9c !important;
+}
+
+.popup-error {
+  background: #e74c3c !important;
+}
