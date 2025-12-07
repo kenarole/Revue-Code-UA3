@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gestion_biblio_source_final</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrapper">
+      <h1>📚 BIBLIO MANAGER PRO</h1>
+      <div class="add-section">
+        <div class="add">
+          <input type="text" id="inp_A" placeholder="Titre..." />
+          <input type="text" id="inp_B" placeholder="Auteur..." />
+          <select id="sel_X">
+            <option value="Science-Fiction">Science-Fiction</option>
+            <option value="Documentaire">Documentaire</option>
+            <option value="Roman">Roman</option>
+          </select>
+          <input type="text" id="inp_C" placeholder="ISBN" />
+          <button class="btn-add">ENREGISTRER</button>
+        </div>
+        <div class="search">
+          <label for="search-input">Recherche :</label>
+          <input
+            type="text"
+            id="search-input"
+            onkeyup="regarder(this.value)"
+            style="background: #ffffcc; color: black"
+          />
+        </div>
+      </div>
+
+      <!-- Section affichage -->
+      <div class="display-section">
+        <h3>Inventaire (<span id="cpt">0</span>)</h3>
+        <table id="tab">
+          <thead>
+            <tr>
+              <th>Num</th>
+              <th>Info Livre</th>
+              <th>Type</th>
+              <th>Détails</th>
+              <th>Opt</th>
+            </tr>
+          </thead>
+          <tbody id="corps_du_tableau"></tbody>
+        </table>
+      </div>
+      <button class="reset-table">⚠️ RAZ</button>
+    </main>
+    <!-- Modal Suppression -->
+    <!-- Overlay -->
+    <div id="deleteModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+
+        <h2>Voulez-vous vraiment supprimer ?</h2>
+        <p>Cette action est irréversible.</p>
+
+        <div class="actions">
+          <button id="btnYes" class="yes">Oui</button>
+          <button id="btnNo" class="no">Non</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pop Up -->
+    <div id="popup" class="popup">
+      <div class="popup-content" id="popup-content">
+        <span id="popup-message"></span>
+      </div>
+    </div>
+    <!-- fichier js -->
+    <script src="script.js"></script>
+  </body>
+</html>
