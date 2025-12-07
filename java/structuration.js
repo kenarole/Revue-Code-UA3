@@ -57,56 +57,55 @@ function LancerApplication() {
     
         // check si vide
         if(v1 != "") {
-            if(v2 != "") {
-                if(v4.length > 3) {
-                    x++; // incremente x
-                // gestion de la date
-                var ajd = new Date();
-                var string = ajd.getDate() + "/" + (ajd.getMonth()+1) + "/" + ajd.getFullYear();
-                var label = "";
+            // erreur
+            alert("Erreur ISBN");
+            return;
+        }
+        if(v2 != "") {
+            // alert("Erreur Auteur");
+            alert("Erreur Auteur");
+            return;
+        }
+        if(v4.length > 3) {
+            alert("Erreur Titre");
+            return
+        }
+        // incremente x
+        x++; 
+        // gestion de la date
+            var ajd = new Date();
+            var string = ajd.getDate() + "/" + (ajd.getMonth()+1) + "/" + ajd.getFullYear();
+            var label = "";
         
        
-                    // logique complexe categorie
-                    if(v3 == "1") label = "Science-Fiction";
-                    else if(v3 == "2") label = "Documentaire";
-                    else label = "Roman";
-                    // objet a sauvegarder
-                    var Thing = {
-                        uid: x,          
-                        Name: v1,       
-                        auteur_name: v2, 
-                        k: label,        
-                        stuff: v4 + " | " + string, 
-                        is_dead: false   
-                    };
+                // logique complexe categorie
+                if(v3 == "1") label = "Science-Fiction";
+                else if(v3 == "2") label = "Documentaire";
+                else label = "Roman";
+                // objet a sauvegarder
+                var Thing = {
+                    uid: x,          
+                    Name: v1,       
+                    auteur_name: v2, 
+                    k: label,        
+                    stuff: v4 + " | " + string, 
+                    is_dead: false   
+                };
 
-                    DATA_BASE.push(Thing);
+                DATA_BASE.push(Thing);
                         
-                    sauvegarder_le_tout();
+                sauvegarder_le_tout();
 
-                    Display();
+                Display();
 
-                    // vide les champs
-                    document.getElementById("inp_A").value = "";
-                    document.getElementById("inp_B").value = "";
-                    document.getElementById("inp_C").value = "";
-                    alert_user("C'est bon");
+                // vide les champs
+                document.getElementById("inp_A").value = "";
+                document.getElementById("inp_B").value = "";
+                document.getElementById("inp_C").value = "";
+                alert_user("C'est bon");
 
-                } else {
-                    alert("Erreur ISBN"); // erreur
-                }
-
-            } else {
-                // alert("Erreur Auteur");
-                alert("Erreur Auteur");
-            }
-
-        } else {
-            alert("Erreur Titre");
-        }
-    }
-
-
+    } 
+        
     function sauvegarder_le_tout() {
         // sauvegarde en json string
         localStorage.setItem("biblio_db_final", JSON.stringify(DATA_BASE));
@@ -124,5 +123,4 @@ function LancerApplication() {
             sauvegarder_le_tout();
             Display();
         }
-}
-    
+    }
