@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BIBLIO MANAGER PRO</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>📚 BIBLIO MANAGER PRO</h1>
+
+      <!-- BARRE NOIRE DU HAUT -->
+      <div class="add-section">
+        <div class="add">
+          <input id="inp_A" type="text" placeholder="Titre..." />
+          <input id="inp_B" type="text" placeholder="Auteur..." />
+          <select id="sel_X">
+            <option value="Science-Fiction">Science-Fiction</option>
+            <option value="Documentaire">Documentaire</option>
+            <option value="Roman">Roman</option>
+          </select>
+          <input id="inp_C" type="text" placeholder="ISBN" />
+          <button class="btn-add" id="btn-add">ENREGISTRER</button>
+        </div>
+
+        <div class="search-row">
+          <span>Recherche :</span>
+          <input id="search" type="text" />
+        </div>
+
+        <div id="zone_m"></div>
+      </div>
+
+      <h2>Inventaire (<span id="cpt">0</span>)</h2>
+
+      <table id="tab">
+        <thead>
+          <tr>
+            <th>Num</th>
+            <th>Info Livre</th>
+            <th>Type</th>
+            <th>Détails</th>
+            <th>Opt</th>
+          </tr>
+        </thead>
+        <tbody id="corps_du_tableau"></tbody>
+      </table>
+
+      <button class="reset-table" id="btn-raz">⚠️ RAZ</button>
+    </div>
+
+    <!-- MODAL DE CONFIRMATION -->
+    <div id="deleteModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3>Voulez-vous vraiment supprimer ?</h3>
+        <p>Cette action est irréversible.</p>
+        <div class="actions">
+          <button class="yes" id="btnYes">Oui</button>
+          <button class="no" id="btnNo">Non</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP MESSAGE -->
+    <div id="popup" class="popup">
+      <div id="popup-content" class="popup-content">
+        <span id="popup-message">Message ici</span>
+      </div>
+    </div>
+  </body>
+</html>
