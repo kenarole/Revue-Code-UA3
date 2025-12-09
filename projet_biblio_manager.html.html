@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Déclare le type de document : ici un document HTML5 -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- Définit l'encodage pour supporter les accents -->
+    
+    <title>Biblio Manager Pro</title>
+    <!-- Titre qui s'affiche dans l’onglet du navigateur -->
+
+    <link rel="stylesheet" href="styles_biblio_propre.css">
+    <!-- Lien vers la feuille de style externe (bonne pratique : CSS séparé du HTML) -->
+</head>
+
+<body>
+    <!-- Contenu principal de la page -->
+
+    <div class="wrapper">
+        <!-- Conteneur principal qui centre et organise tout le contenu -->
+        
+        <h1>📚 BIBLIO MANAGER PRO</h1>
+        <!-- Titre de l'application -->
+
+        <!-- SECTION : Formulaire d’ajout de livre -->
+        <section class="panel">
+            <!-- Bloc visuel qui contient le formulaire -->
+
+            <form id="bookForm">
+                <!-- Formulaire pour ajouter un livre -->
+
+                <input type="text" id="titleInput" placeholder="Titre..." required>
+                <!-- Champ texte pour le titre du livre ▸ 'required' = obligatoire -->
+
+                <input type="text" id="authorInput" placeholder="Auteur..." required>
+                <!-- Champ texte pour l’auteur -->
+
+                <select id="typeSelect" required>
+                    <!-- Menu déroulant permettant de choisir un genre de livre -->
+                    <option value="science-fiction">Science-Fiction</option>
+                    <option value="documentaire">Documentaire</option>
+                    <option value="roman">Roman</option>
+                </select>
+
+                <input type="text" id="isbnInput" placeholder="ISBN" required>
+                <!-- Champ pour entrer l’identifiant ISBN -->
+
+                <button type="submit" class="btn-add">ENREGISTRER</button>
+                <!-- Bouton pour valider le formulaire et ajouter le livre -->
+            </form>
+
+            <!-- SECTION : Barre de recherche -->
+            <div class="search-row">
+                <!-- Contient la zone de recherche -->
+
+                <label for="searchInput">Recherche :</label>
+                <!-- Label lié au champ de recherche -->
+
+                <input type="text" id="searchInput" class="search-input">
+                <!-- Champ de recherche pour filtrer les livres -->
+            </div>
+        </section>
+
+        <!-- Zone où seront affichés les messages temporaires (ex: “C'est bon”) -->
+        <p id="messageZone" class="message"></p>
+
+        <!-- Titre de la section du tableau avec compteur du nombre de livres -->
+        <h3>
+            Inventaire (<span id="counter">0</span>)
+            <!-- Le JS mettra à jour ce nombre automatiquement -->
+        </h3>
+
+        <!-- Tableau d’affichage des livres -->
+        <table id="booksTable">
+            <thead>
+                <!-- En-tête du tableau -->
+                <tr>
+                    <th>Num</th>
+                    <!-- Numéro unique du livre -->
+
+                    <th>Info Livre</th>
+                    <!-- Titre + Auteur -->
+
+                    <th>Type</th>
+                    <!-- Genre du livre -->
+
+                    <th>Détails</th>
+                    <!-- ISBN + Date -->
+
+                    <th>Opt</th>
+                    <!-- Options ▸ ex: bouton supprimer -->
+                </tr>
+            </thead>
+
+            <tbody id="tableBody">
+                <!-- Le JavaScript ajoute les lignes ici automatiquement -->
+            </tbody>
+        </table>
+
+        <!-- Bouton pour réinitialiser l'inventaire -->
+        <button id="resetButton" class="btn-reset">⚠️ RAZ</button>
+        <!-- “RAZ” = Remise À Zéro -->
+    </div>
+
+    <!-- Inclusion du fichier JavaScript (bonne pratique : JS séparé du HTML) -->
+    <script src="app_biblio_propre.js"></script>
+</body>
+</html>
